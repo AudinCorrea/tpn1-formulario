@@ -1,0 +1,164 @@
+/* ================================
+   RESET GENERAL
+   ================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ================================
+   CHECKBOX OCULTO
+   ================================ */
+.toggle-input {
+  display: none;
+}
+
+/* ================================
+   ESTILO NORMAL (por defecto)
+   ================================ */
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0f4f8;
+  color: #222222;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 480px;
+  padding: 2rem;
+  border-radius: 10px;
+  background-color: #ffffff;
+  border: 1px solid #cccccc;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+h1 {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+label {
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
+input,
+select {
+  padding: 0.6rem 0.8rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #aaaaaa;
+  background-color: #ffffff;
+  color: #222222;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  outline: 3px solid #2563eb;
+}
+
+/* ================================
+   BOTONES
+   ================================ */
+.botones {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+button,
+.btn-estilo {
+  flex: 1;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: center;
+  transition: opacity 0.2s;
+}
+
+button[type="submit"] {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.btn-estilo {
+  background-color: #e5e7eb;
+  color: #222222;
+}
+
+button:hover,
+.btn-estilo:hover {
+  opacity: 0.85;
+}
+
+/* ================================
+   ESTILO ALTO CONTRASTE
+   (se activa cuando el checkbox
+   está marcado)
+   ================================ */
+.toggle-input:checked ~ .contenedor {
+  background-color: #1a1a1a;
+  border: 2px solid #ffff00;
+}
+
+.toggle-input:checked ~ .contenedor h1 {
+  color: #ffff00;
+}
+
+.toggle-input:checked ~ .contenedor label {
+  color: #ffffff;
+}
+
+.toggle-input:checked ~ .contenedor input,
+.toggle-input:checked ~ .contenedor select {
+  background-color: #000000;
+  color: #ffffff;
+  border: 2px solid #ffff00;
+}
+
+.toggle-input:checked ~ .contenedor button[type="submit"] {
+  background-color: #ffff00;
+  color: #000000;
+  font-weight: bold;
+}
+
+.toggle-input:checked ~ .contenedor .btn-estilo {
+  background-color: #333333;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+}
+
+/* Fondo de la página en alto contraste */
+.toggle-input:checked ~ .contenedor {
+  background-color: #1a1a1a;
+}
+```
+
+---
+
+## Cómo funciona sin JavaScript
+```
+Checkbox oculto (invisible)
+       ↓
+Botón "Alto Contraste" → activa el checkbox (marca ✅)
+Botón "Estilo Normal"  → desactiva el checkbox (desmarca)
+       ↓
+CSS detecta :checked y cambia los colores

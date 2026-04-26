@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario de Datos Personales</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Checkbox oculto para controlar el estilo -->
+  <input type="checkbox" id="toggleContraste" class="toggle-input">
+
+  <div class="contenedor">
+    <h1>Datos Personales</h1>
+
+    <form id="miFormulario">
+
+      <div class="campo">
+        <label for="nombre">Nombre *</label>
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          placeholder="Ej: Juan"
+          required
+          minlength="2"
+          pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+"
+          title="Solo se permiten letras"
+        >
+      </div>
+
+      <div class="campo">
+        <label for="apellido">Apellido *</label>
+        <input
+          type="text"
+          id="apellido"
+          name="apellido"
+          placeholder="Ej: Pérez"
+          required
+          minlength="2"
+          pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+"
+          title="Solo se permiten letras"
+        >
+      </div>
+
+      <div class="campo">
+        <label for="email">Email *</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Ej: juan@email.com"
+          required
+        >
+      </div>
+
+      <div class="campo">
+        <label for="fecha">Fecha de nacimiento *</label>
+        <input
+          type="date"
+          id="fecha"
+          name="fecha"
+          required
+          min="1920-01-01"
+          max="2025-03-25"
+        >
+      </div>
+
+      <div class="campo">
+        <label for="pais">País de residencia *</label>
+        <select id="pais" name="pais" required>
+          <option value="">-- Seleccioná un país --</option>
+          <option value="argentina">Argentina</option>
+          <option value="mexico">México</option>
+          <option value="colombia">Colombia</option>
+          <option value="chile">Chile</option>
+          <option value="españa">España</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+
+      <div class="botones">
+
+        <!-- Botón enviar -->
+        <button type="submit">Enviar</button>
+
+        <!-- Botón Alto Contraste: activa el checkbox -->
+        <label for="toggleContraste" class="btn-estilo">
+          Alto Contraste
+        </label>
+
+        <!-- Botón Estilo Normal: desactiva el checkbox -->
+        <label for="toggleContraste" class="btn-estilo btn-normal">
+          Estilo Normal
+        </label>
+
+      </div>
+
+    </form>
+  </div>
+
+</body>
+</html>
